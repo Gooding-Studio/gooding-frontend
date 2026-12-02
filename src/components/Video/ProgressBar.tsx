@@ -14,7 +14,6 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
   onMouseUp,
 }) => {
   const percentNum = (value / max || 0) * 100;
-  const percent = `${percentNum}%`;
   return (
     <div style={{ width: "100%" }}>
       <input

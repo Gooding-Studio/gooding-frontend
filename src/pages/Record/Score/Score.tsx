@@ -110,8 +110,8 @@ const Score = () => {
           onClick={() =>
             handleSuccess(
               recordImages
-                .flatMap(({ file }) => file)
-                .filter((file) => file != null),
+                .map(({ file }) => file)
+                .filter((file): file is File => file !== null),
               recordTitle,
               recordDescript,
               recordDate ? format(recordDate, "yyyy-MM-dd'T'HH:mm:ss") : "",

@@ -14,10 +14,8 @@ interface ControlbarProps {
 
 const Controlbar: React.FC<ControlbarProps> = ({
   onProgressChange,
-  onPlayIconClick,
   totalTime,
   currentTime,
-  startTime,
   showControl,
   nowPlaying,
   videoElement,

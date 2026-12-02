@@ -20,9 +20,9 @@ export const AllTypes = () => (
           title="여행"
           description="바다 배경 화면"
           images={[
-            { id: "0", path: "puppy.jpg" },
-            { id: "1", path: "desert.jpg" },
-            { id: "2", path: "ocean.jpg" },
+            { id: "0", path: "puppy.jpg", type: "image/jpeg" },
+            { id: "1", path: "desert.jpg", type: "image/jpeg" },
+            { id: "2", path: "ocean.jpg", type: "image/jpeg" },
           ]}
           theme="dark"
         />
@@ -35,9 +35,9 @@ export const AllTypes = () => (
           description="오늘은 나의 첫 굳이데이를 즐겼다. 처음으로 사막에 왔다. 날씨가 너무 더워 힘들었지만 저녁이 되니 멋진 풍경이 눈에 띄여 
           너무 예뻤다."
           images={[
-            { id: "0", path: "puppy.jpg" },
-            { id: "1", path: "desert.jpg" },
-            { id: "2", path: "ocean.jpg" },
+            { id: "0", path: "puppy.jpg", type: "image/jpeg" },
+            { id: "1", path: "desert.jpg", type: "image/jpeg" },
+            { id: "2", path: "ocean.jpg", type: "image/jpeg" },
           ]}
           theme="dark"
         />

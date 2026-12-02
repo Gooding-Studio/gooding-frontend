@@ -25,8 +25,9 @@ const Tab: React.FC<TabProps> = ({ tabItem }) => {
   const [left, setLeft] = useState(0);
   const handleTab = (index: number) => {
     setActiveIndex(index);
-    if (tabRefs.current[index]) {
-      setLeft(tabRefs.current[index].offsetLeft);
+    const target = tabRefs.current[index];
+    if (target) {
+      setLeft(target.offsetLeft);
     }
   };
 
