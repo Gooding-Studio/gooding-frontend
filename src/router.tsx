@@ -6,18 +6,22 @@ import {
   Login,
   MyRecord,
   Onboarding,
-  Recommend,
   Record,
+  Search,
   Setting,
   SocialLogin,
   Welcome,
 } from "./pages";
 import { SidebarElement } from "./types/sidebar";
 import Layout from "./layout/Layout";
-import { sidebar } from "./_shared/icons";
+import {
+  BookmarkIcon,
+  FeedIcon,
+  PlusIcon,
+  UserIcon,
+} from "./_shared/icons/line";
 
 const routerData: RouterElement[] = [
-  // 로그인 페이지 라우터 등록하기 ('login', withAuth: false)
   {
     id: 0,
     path: "/",
@@ -62,37 +66,47 @@ const routerData: RouterElement[] = [
     id: 5,
     path: "/feed",
     label: "피드",
-    image: <sidebar.feed />,
+    image: <FeedIcon size={18} />,
     element: <Feed />,
     withAuth: true,
     withSidebar: true,
-    children: [
-      {
-        id: 10,
-        path: "recommend",
-        label: "추천",
-        image: <></>,
-        element: <Recommend />,
-        withAuth: true,
-        withSidebar: false,
-      },
-    ],
+    inMenu: true,
   },
   {
     id: 6,
     path: "/record",
-    label: "기록",
-    image: <sidebar.record />,
+    label: "기록하기",
+    image: <PlusIcon size={18} />,
     element: <Record />,
     withAuth: true,
     withSidebar: true,
+    inMenu: true,
   },
   {
     id: 7,
     path: "/my/record",
-    label: "나의 굳잉",
-    image: <sidebar.mygooding />,
+    label: "마이 굳잉",
+    image: <UserIcon size={18} />,
     element: <MyRecord />,
+    withAuth: true,
+    withSidebar: true,
+    inMenu: true,
+  },
+  {
+    id: 8,
+    path: "/my/saved",
+    label: "저장함",
+    image: <BookmarkIcon size={18} />,
+    element: <MyRecord />,
+    withAuth: true,
+    withSidebar: true,
+    inMenu: true,
+  },
+  {
+    id: 9,
+    path: "/search",
+    label: "검색",
+    element: <Search />,
     withAuth: true,
     withSidebar: true,
   },
@@ -100,7 +114,6 @@ const routerData: RouterElement[] = [
     id: 11,
     path: "/setting",
     label: "세팅",
-    image: <></>,
     element: <Setting />,
     withAuth: true,
     withSidebar: false,
@@ -136,6 +149,7 @@ export const SidebarContent: SidebarElement[] = routerData.reduce(
         label: router.label,
         image: router.image,
         withSidebar: router.withSidebar,
+        inMenu: router.inMenu,
       },
     ];
   },

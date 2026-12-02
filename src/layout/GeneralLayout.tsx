@@ -1,12 +1,21 @@
 import { getCurrentUserInfoWithToken } from "@/api/login";
 import { interestAtom, userAtom } from "@/atoms/user";
+import BottomTab from "@/components/BottomTab";
 import Sidebar from "@/components/Sidebar";
 import Spinner from "@/components/Spinner";
+import TopBar from "@/components/TopBar";
 import { useRouter } from "@/hooks/useRouter";
 import { SidebarContent } from "@/router";
 import { getAccessTokenFromLocalStorage } from "@/utils/accessTokenHandler";
 import { useCallback, useEffect } from "react";
 import { useRecoilState, useSetRecoilState } from "recoil";
+import {
+  Centered,
+  Column,
+  Loading,
+  Main,
+  Shell,
+} from "./GeneralLayout.styled";
 
 interface GeneralLayoutProps {
   children: React.ReactNode;
@@ -43,26 +52,25 @@ const GeneralLayout: React.FC<GeneralLayoutProps> = ({
 
   if (!userProfile?.id) {
     return (
-      <div className="general-layout">
-        <div className="general-layout__body">
-          <Spinner />
-        </div>
-      </div>
+      <Loading>
+        <Spinner />
+      </Loading>
     );
   }
 
+  if (!withSidebar) {
+    return <Centered>{children}</Centered>;
+  }
+
   return (
-    <div className="general-layout">
-      {withSidebar ? (
-        <Sidebar
-          children={children}
-          sidebarContent={SidebarContent}
-          userProfile={userProfile}
-        />
-      ) : (
-        <div className="general-layout__body">{children}</div>
-      )}
-    </div>
+    <Shell>
+      <Sidebar sidebarContent={SidebarContent} />
+      <Column>
+        <TopBar userProfile={userProfile} />
+        <Main>{children}</Main>
+      </Column>
+      <BottomTab />
+    </Shell>
   );
 };
 

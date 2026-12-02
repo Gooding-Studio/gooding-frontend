@@ -11,3 +11,4 @@ export { default as Recommend } from "./Feed/Recommend/Recommend";
 export { default as Setting } from "./Setting/Setting";
 export { default as Record } from "./Record/Record";
 export { default as RecordPlace } from "./Record/Place/RecordPlace";
+export { default as Search } from "./Search/Search";

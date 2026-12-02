@@ -24,7 +24,6 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useResetRecoilState } from "recoil";
-import { useRouter } from "../useRouter";
 import { deleteRecordPopUpOverAtom, scorePopUpAtom } from "@/atoms/popup";
 import { IInterest } from "@/types/user";
 
@@ -41,9 +40,12 @@ export const useFetchRecord = () => {
   });
 };
 
+/**
+ * 기록 생성. 성공 후 이동은 호출하는 쪽이 정한다
+ * (기록하기 화면은 바로 이동하지 않고 완료 모달을 띄운다).
+ */
 export const useCreateRecord = () => {
   const queryClient = useQueryClient();
-  const { routeTo } = useRouter();
 
   const resetScorePopUp = useResetRecoilState(scorePopUpAtom);
   const resetRecordImages = useResetRecoilState(recordImageAtom);
@@ -93,7 +95,7 @@ export const useCreateRecord = () => {
       ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["myRecord"] });
-      routeTo("/my/record");
+      queryClient.invalidateQueries({ queryKey: ["feeds"] });
 
       resetScorePopUp();
       resetRecordImages();

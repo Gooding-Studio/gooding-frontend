@@ -1,4 +1,5 @@
 import { IImage } from "./image";
+import { IInterest } from "./user";
 
 export interface IRecord {
   recordNumber: string;
@@ -11,6 +12,12 @@ export interface IRecord {
   title: string;
   description: string;
   images: IImage[];
+  /**
+   * 아래 두 필드는 `GET /api/v1/my/record` 응답에 아직 없다.
+   * 들어오면 마이 굳잉의 "평균 낭만 지수" · "카테고리 분포" 타일이 자동으로 나타난다.
+   */
+  recordScore?: number;
+  interests?: IInterest[];
 }
 
 export interface IFile {

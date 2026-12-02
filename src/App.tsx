@@ -10,12 +10,18 @@ const GlobalStyle = createGlobalStyle`
     box-sizing: border-box;
   }
 
+  html, body {
+    height: 100%;
+  }
+
   body {
     margin: 0;
     background-color: ${(props) => props.theme.bgColor};
     color: ${(props) => props.theme.textColor};
-    font-family: 'Pretendard';
-    font-style: normal
+    font-family: "Pretendard Variable", Pretendard, -apple-system,
+      BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
   }
 
   ul {
@@ -23,36 +29,12 @@ const GlobalStyle = createGlobalStyle`
     padding: 0;
   }
 
-  .label {
-    font-size: 1.5em;
-    padding: 0.5em;
-    width: 100%;
+  li {
+    list-style: none;
   }
 
-  .non-logged-in-body {
-    margin: 0 auto;
-    height: 100vh;
-    width: 100%;
-    max-width: 500px;
-    padding: 40px 20px;
-  }
-
-  .general-layout {
-    margin: 0 auto;
-    height: 100vh;
-    width: 100%;
-    max-width: 500px;
-    display: flex;
-    align-items: center;
-  }
-
-  .general-layout__body {
-    margin: 0 auto;
-    height: 100vh;
-    width: 100%;
-    max-width: 500px;
-    display: grid;
-    grid-row-gap: 3%;
+  button, input, textarea, select {
+    font-family: inherit;
   }
 
   a {
@@ -60,40 +42,37 @@ const GlobalStyle = createGlobalStyle`
     color: inherit;
   }
 
+  :focus-visible {
+    outline: 2px solid ${(props) => props.theme.accent};
+    outline-offset: 2px;
+  }
+
+  /* 로그인 · 온보딩처럼 아직 모바일 폭을 쓰는 비로그인 화면 */
+  .non-logged-in-body {
+    margin: 0 auto;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 20px;
+  }
+
   ::-webkit-scrollbar {
-    width: 3px;
+    width: 10px;
+    height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #f1f1f1; 
-    border-radius: 6px;
+    background: transparent;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #888; 
-    border-radius: 6px;
+    background: ${(props) => props.theme.borderStrong};
+    border-radius: 5px;
+    border: 2px solid ${(props) => props.theme.bgColor};
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #555; 
-  }
-
-  @media (min-width: 500px) {
-    body {
-      background-color: #f0f0f0;
-    }
-
-    .non-logged-in-body {
-      background-color: ${(props) => props.theme.bgColor};
-    }
-
-    .general-layout {
-      background-color: ${(props) => props.theme.bgColor};
-    }
-
-    .general-layout__body {
-      background-color: ${(props) => props.theme.bgColor};
-    }
+    background: ${(props) => props.theme.borderHover};
   }
 `;
 

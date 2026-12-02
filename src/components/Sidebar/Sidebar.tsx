@@ -1,51 +1,61 @@
-import { useRouter } from "@/hooks/useRouter";
+import { CATEGORIES } from "@/api/const";
 import { SidebarElement } from "@/types/sidebar";
-import { Container, Content, Footer, List, Menu } from "./Sidebar.styled";
-import Typography from "@/foundations/Typography/Typography";
-import React from "react";
-import { IUser } from "@/types/user";
+import { useSearchParams } from "react-router-dom";
+import {
+  Aside,
+  CategoryMenu,
+  Group,
+  GroupLabel,
+  Logo,
+  Menu,
+} from "./Sidebar.styled";
 
 interface SidebarProps {
-  children: React.ReactNode;
   sidebarContent: SidebarElement[];
-  userProfile: IUser | null;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ children, sidebarContent }) => {
-  const { currentPath, routeTo } = useRouter();
+/** 카테고리 메뉴에서는 "이달의 굳이데이"(코드 10)를 뺀다. */
+const categories = CATEGORIES.filter(
+  (category) => category.interestCode !== "10"
+);
 
-  const sidebarMenuClickHandler = (path: string) => {
-    routeTo(path);
-  };
+const Sidebar: React.FC<SidebarProps> = ({ sidebarContent }) => {
+  const [searchParams] = useSearchParams();
+  const currentCategory = searchParams.get("category");
 
   return (
-    <>
-      <Container>
-        <Content>{children}</Content>
-        <Footer>
-          <List>
-            {sidebarContent.map((element) => {
-              if (element.withSidebar) {
-                return (
-                  <Menu
-                    key={element.path}
-                    className={
-                      currentPath.startsWith(element.path) ? "selected" : ""
-                    }
-                    onClick={() => sidebarMenuClickHandler(element.path)}
-                  >
-                    {element.image}
-                    <Typography text={element.label} type="body2" />
-                  </Menu>
-                );
-              } else {
-                return null;
-              }
-            })}
-          </List>
-        </Footer>
-      </Container>
-    </>
+    <Aside>
+      <Logo to="/feed">
+        Gooding<span>.</span>
+      </Logo>
+
+      <Group>
+        {sidebarContent
+          .filter((element) => element.inMenu)
+          .map((element) => (
+            <li key={element.path}>
+              <Menu to={element.path}>
+                {element.image}
+                {element.label}
+              </Menu>
+            </li>
+          ))}
+      </Group>
+
+      <Group>
+        <GroupLabel>카테고리</GroupLabel>
+        {categories.map((category) => (
+          <li key={category.interestCode}>
+            <CategoryMenu
+              to={`/feed?category=${category.interestCode}`}
+              $active={currentCategory === category.interestCode}
+            >
+              {category.interestName}
+            </CategoryMenu>
+          </li>
+        ))}
+      </Group>
+    </Aside>
   );
 };
 

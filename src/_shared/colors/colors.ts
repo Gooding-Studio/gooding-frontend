@@ -42,6 +42,65 @@ const colors = {
   errorOpacity200: "#F04438CF",
 
   inputTextClor: "#75777b",
+
+  // 웹 리디자인 다크 톤 (2026-12)
+  bg: "#16171F",
+  surface: "#1E1F28",
+  surfaceHover: "#22232C",
+  border: "#22232C",
+  borderStrong: "#2C2D37",
+  borderHover: "#575860",
+  textPrimary: "#FFFFFF",
+  textSecondary: "#C9CBCF",
+  textTertiary: "#A4A6AA",
+  textMuted: "#8E9096",
+  placeholder: "#75777B",
 };
+
+/**
+ * 낭만 단계 색 20개. 안드로이드 `core/data/.../colors.xml` state1~20 과 같은 값.
+ * 명도가 거의 같고 색상만 바뀌므로(L ≈ 0.835) 이 색 단독으로 단계를 나타내면 안 되고,
+ * 항상 점수나 문구와 함께 쓴다.
+ */
+export const romanceScale = [
+  "#FE5FD3",
+  "#FC71DA",
+  "#F984E2",
+  "#F697EA",
+  "#F3A9F2",
+  "#EDAEF4",
+  "#E6B3F6",
+  "#E0B7F8",
+  "#D8BCF8",
+  "#CEC1F5",
+  "#C4C6F2",
+  "#B9CAEF",
+  "#AAD0E6",
+  "#97D5DB",
+  "#84DBCF",
+  "#72E0C4",
+  "#63E4BB",
+  "#56E8B3",
+  "#4AEBAC",
+  "#3CEFA3",
+];
+
+/** 낭만 5단계 대표 색 — 1~5 점수를 그대로 인덱스(0부터)로 쓴다. */
+export const romanceStepColors = [
+  "#E6B3F6",
+  "#C4C6F2",
+  "#97D5DB",
+  "#63E4BB",
+  "#3CEFA3",
+];
+
+/** 낭만 5단계 문구 — 점수 1~5 순서. */
+export const romanceStepLabels = [
+  "낭만이긴 했어요",
+  "소소한 낭만이었어요",
+  "나름 낭만있었어요",
+  "낭만 그 자체였어요",
+  "잊지못할 낭만이었어요",
+];
 
 export default colors;
