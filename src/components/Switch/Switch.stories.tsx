@@ -1,4 +1,4 @@
-import Background from "@/foundations/Background";
+import { useState } from "react";
 import Switch from "./Switch";
 
 export default {
@@ -6,17 +6,19 @@ export default {
   component: Switch,
 };
 
-const handleSwith = () => {};
+export const Controlled = () => {
+  const [on, setOn] = useState(false);
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <Switch checked={on} onChange={setOn} label="푸시 알림" />
+      <span style={{ fontSize: 13 }}>{on ? "켜짐" : "꺼짐"}</span>
+    </div>
+  );
+};
 
-export const AllTypes = () => (
-  <>
-    <Background theme="dark">
-      <Switch
-        callback={handleSwith}
-        width="110px"
-        handleHeight="50px"
-        handleWidth="50px"
-      />
-    </Background>
-  </>
+export const States = () => (
+  <div style={{ display: "flex", gap: 16 }}>
+    <Switch checked={false} label="꺼짐" />
+    <Switch checked label="켜짐" />
+  </div>
 );
