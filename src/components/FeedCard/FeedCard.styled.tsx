@@ -109,3 +109,23 @@ export const ScoreDot = styled.span<{ $color: string }>`
   border-radius: 50%;
   background-color: ${(props) => props.$color};
 `;
+
+/**
+ * 영상 카드의 재생 표시. 피드 API 가 영상 썸네일을 주지 않아 첫 프레임이
+ * 그려지지 않을 수 있는데, 그때 빈 칸처럼 보이지 않게 한다.
+ */
+export const PlayBadge = styled.span`
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(22, 23, 31, 0.6);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+`;

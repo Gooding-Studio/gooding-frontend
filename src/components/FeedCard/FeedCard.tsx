@@ -9,6 +9,7 @@ import {
   Meta,
   Overlay,
   Place,
+  PlayBadge,
   SavedBadge,
   ScoreDot,
   Title,
@@ -53,7 +54,16 @@ const FeedCard: React.FC<FeedCardProps> = ({ feed, onOpen, saved }) => {
             </Place>
           )}
         </Overlay>
-        {mediaCount > 1 && <Badge>{isVideo ? "영상" : `사진 ${mediaCount}`}</Badge>}
+        {isVideo && (
+          <PlayBadge>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M8 5.5v13l11-6.5z" />
+            </svg>
+          </PlayBadge>
+        )}
+        {(mediaCount > 1 || isVideo) && (
+          <Badge>{isVideo ? "영상" : `사진 ${mediaCount}`}</Badge>
+        )}
         {saved && (
           <SavedBadge>
             <BookmarkIcon size={14} />
