@@ -113,10 +113,11 @@ const routerData: RouterElement[] = [
   {
     id: 11,
     path: "/setting",
-    label: "세팅",
+    label: "설정",
     element: <Setting />,
     withAuth: true,
-    withSidebar: false,
+    // 앱 안의 화면이므로 사이드바·상단바를 유지한다 (메뉴에는 노출하지 않음)
+    withSidebar: true,
   },
 ];
 

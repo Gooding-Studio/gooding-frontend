@@ -110,6 +110,13 @@ export const PrimaryButton = styled.button`
   &:hover:not(:disabled) {
     background-color: ${(props) => props.theme.accentHover};
   }
+
+  /* 밝은 초록은 투명도만 낮추면 여전히 눌러보이므로 색 자체를 바꾼다 */
+  &:disabled {
+    opacity: 1;
+    background-color: ${(props) => props.theme.borderStrong};
+    color: ${(props) => props.theme.textMuted};
+  }
 `;
 
 export const PrimaryLink = styled(Link)`
