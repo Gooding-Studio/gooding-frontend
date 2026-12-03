@@ -23,13 +23,21 @@ export const Main = styled.main`
   }
 `;
 
-/** 사이드바 없이 가운데 정렬로 쓰는 화면 (온보딩 · 환영 · 세팅) */
+/**
+ * 사이드바 없이 쓰는 화면 (온보딩 · 환영 · 세팅).
+ * 폭은 각 페이지가 직접 정한다 — 온보딩의 카테고리 그리드처럼 넓게 써야 하는 화면이 있다.
+ */
 export const Centered = styled.div`
   min-height: 100vh;
   width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 40px 20px;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @media (max-width: ${layout.breakpoint.mobile - 1}px) {
+    padding: 32px 20px;
+  }
 `;
 
 export const Loading = styled.div`

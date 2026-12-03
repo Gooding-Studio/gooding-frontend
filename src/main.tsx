@@ -23,7 +23,10 @@ const start = async () => {
   if (process.env.NODE_ENV === "development") {
     // 목 API 가 Authorization 헤더를 확인하므로 더미 토큰을 심어
     // 로그인 없이 바로 화면을 볼 수 있게 한다.
-    if (!localStorage.getItem("accessToken")) {
+    // ?anon 을 붙이면 토큰을 지워 로그아웃 상태(로그인 화면)를 확인할 수 있다.
+    if (new URLSearchParams(location.search).has("anon")) {
+      localStorage.removeItem("accessToken");
+    } else if (!localStorage.getItem("accessToken")) {
       localStorage.setItem("accessToken", "dev-token");
     }
     const { worker } = await import("./mocks/browser");

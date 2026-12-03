@@ -22,6 +22,9 @@ const GlobalStyle = createGlobalStyle`
       BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
     font-style: normal;
     -webkit-font-smoothing: antialiased;
+    /* 한글은 단어 중간에서 끊지 않는다. 끊을 데가 없는 긴 문자열만 강제로 쪼갠다 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   ul {

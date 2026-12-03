@@ -40,7 +40,7 @@ export const CATEGORIES = [
   {
     interestCode: "8",
     interestName: "취미",
-    icon: "shopping",
+    icon: "hobby",
   },
   {
     interestCode: "9",
